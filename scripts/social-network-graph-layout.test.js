@@ -105,7 +105,7 @@ assert.match(graphScript,
     /event\.key !== "Escape"[\s\S]*classList\.add\("is-dismissed"\)[\s\S]*positionCommunityMethodTooltip/,
     "support Escape dismissal and viewport-aware tooltip positioning"
 );
-assert.match(html, /css\/style\.css\?v=20261111-ranking-bridge-spacing-1/,
+assert.match(html, /css\/style\.css\?v=20261119-predict-glow-1/,
     "serve the updated graph layout stylesheet");
 
 console.log("social-network-graph-layout: 23 checks passed");

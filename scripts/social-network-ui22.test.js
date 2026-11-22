@@ -159,7 +159,7 @@ assert.match(
 );
 assert.doesNotMatch(index, /Clique 导出尚未开放/);
 assert.match(index, /social-network\.js\?v=20261108-global-graph-entry-1/);
-assert.match(index, /style\.css\?v=20261111-ranking-bridge-spacing-1/);
+assert.match(index, /style\.css\?v=20261119-predict-glow-1/);
 assert.doesNotMatch(index, /id="social-network-data-tabs"/);
 assert.equal((index.match(/class="social-network-overview-task-eyebrow"/g) || []).length, 3);
 assert.match(index, /href="#\/social-network\/data">[\s\S]*?DATA &amp; QUALITY[\s\S]*?数据与质量/);

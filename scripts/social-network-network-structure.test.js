@@ -116,7 +116,7 @@ const exportDownload = functionBlock("downloadModuleExport", "firstPresent");
 assert.ok(index.indexOf("social-network-network-structure-model.js") <
     index.indexOf("js/social-network.js?v=20261108-global-graph-entry-1"));
 assert.match(index,
-    /css\/style\.css\?v=20261111-ranking-bridge-spacing-1/);
+    /css\/style\.css\?v=20261119-predict-glow-1/);
 assert.match(index,
     /social-network-network-structure-model\.js\?v=20261106-network-structure-4/);
 assert.match(source,
@@ -320,7 +320,7 @@ assert.match(css,
     /\.social-network-network-structure-actions\s*\{[^}]*display:\s*flex;[^}]*align-items:\s*center;[^}]*gap:\s*10px;/);
 assert.match(css,
     /\.social-network-network-structure-actions\s*\{[^}]*flex-shrink:\s*0;[^}]*white-space:\s*nowrap;/);
-assert.match(index, /style\.css\?v=20261111-ranking-bridge-spacing-1/);
+assert.match(index, /style\.css\?v=20261119-predict-glow-1/);
 assert.match(index,
     /social-network-network-structure-model\.js\?v=20261106-network-structure-4/);
 assert.match(index, /social-network\.js\?v=20261108-global-graph-entry-1/);

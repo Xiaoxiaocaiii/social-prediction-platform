@@ -8283,7 +8283,7 @@ main,
 }
 
 #page-predict::before {
-    background: rgba(126, 91, 72, .1);
+    content: none;
 }
 
 .page.active::before,

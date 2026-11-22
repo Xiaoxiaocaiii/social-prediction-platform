@@ -351,7 +351,7 @@ async function main() {
         indexSource,
         /data-group-analysis="louvain"[\s\S]*?aria-describedby="social-network-group-louvain-method"[\s\S]*?id="social-network-group-louvain-method"[\s\S]*?role="tooltip">[\s\S]*?Louvain 计算口径/
     );
-    assert.match(indexSource, /style\.css\?v=20261111-ranking-bridge-spacing-1/);
+    assert.match(indexSource, /style\.css\?v=20261119-predict-glow-1/);
     assert.match(indexSource,
         /social-network-groups-model\.js\?v=20261110-e07-upload-clique-1/);
     assert.match(indexSource,

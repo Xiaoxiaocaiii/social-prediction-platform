@@ -1,46 +1,44 @@
 # 多模态社交媒体流行度预测与社交网络分析平台 / Multimodal Social Media Popularity Prediction and Social Network Analysis Platform
 
-本项目提供两个相互隔离的分析工作台：
+本项目以社交媒体内容流行度预测为主要目标，并提供社交网络分析作为补充。平台包含两个相互独立的工作台：
 
-1. **流行度预测**：基于 SMTPD 真实视频数据，检索历史案例并生成 30 天基线预测。
+1. **流行度预测**：基于 SMTPD 历史视频数据，检索案例并展示 30 天参考趋势。当前使用历史曲线平均基线，项目预测算法尚未与网站融合。
 2. **社交网络分析**：基于真实用户、关注关系和推文样本，提供网络结构、互动统计、文本主题和结果导出。
 
-页面、接口和图表均使用真实数据计算，不使用 mock 数据。社交网络分析不生成综合影响力分，不推断社会影响力、传播路径或因果关系。
+分析功能使用所配置的数据；首页功能动画仅用于演示。社交网络分析不生成综合影响力分，不推断社会影响力、传播路径或因果关系。
 
-当前交付范围与运行方式见[项目验收与演示说明](docs/验收与演示说明.md)。社交网络分析的当前功能、数据边界和实现约定见[社交网络分析当前实现](docs/social-network-analysis-current-implementation.md)。
+Windows 本地运行和交付步骤见[本地部署说明](docs/给AI的本地部署提示词.md)。仓库不包含真实研究数据，需另行取得并确认使用权限。
 
 ## English Overview
 
 This project provides two isolated workspaces:
 
-1. **Popularity Prediction**: retrieves historical SMTPD video cases and produces a 30-day baseline forecast.
+1. **Popularity Prediction**: retrieves historical SMTPD video cases and presents a 30-day reference trend averaged from historical curves. The project's prediction algorithm is not yet integrated.
 2. **Social Network Analysis**: analyzes real users, following relations, tweets, interactions, text topics, and exports.
 
-The platform uses real data rather than mock data. Social-network metrics describe observed data and graph structure only; they do not infer influence, diffusion paths, or causality.
+Analysis uses the configured data; the home-page animations are demonstrations. Social-network metrics describe observed data and graph structure only; they do not infer influence, diffusion paths, or causality.
 
 ## 功能与页面 Features
 
 ### 流行度预测 Prediction
 
-- 首页趋势发现：`#/`
-- 上传预测：`#/predict`
-- 热度排行榜：`#/ranking`
-- 数据洞察：`#/insights`
-- 曲线对比：`#/compare`
-- 基于 BM25/FTS5 的历史案例检索和 30 天真实曲线平均基线
+- 首页与功能动画预览：`#/`
+- 输入研究文本并查看趋势与历史案例：`#/predict`
+- 基于 BM25/FTS5 检索历史案例，并对其历史曲线逐日平均形成 30 天参考趋势；无匹配案例时使用全站平均参考曲线
+- 图片仅供记录和预览，不参与文本检索或热度计算；该参考趋势不是已验证的模型预测结果
+- 排行、洞察和视频对比部分具有后端接口，但当前没有对应的预测工作台页面
 
 ### Popularity Prediction
 
-- Home and trend discovery: `#/`
-- Prediction upload: `#/predict`
-- Popularity ranking: `#/ranking`
-- Data insights: `#/insights`
-- Curve comparison: `#/compare`
-- BM25/FTS5 case retrieval and a 30-day baseline averaged from real historical curves
+- Home and animated feature preview: `#/`
+- Research text input, reference trend, and historical cases: `#/predict`
+- BM25/FTS5 case retrieval and a 30-day historical average; the overall average is used when no case matches
+- Optional images are for recording and preview only; the trend is not a validated model prediction
+- Some ranking, insight, and comparison APIs exist, but no corresponding prediction pages are currently available
 
 ### 社交网络分析 Social Network
 
-- 九个任务页路由（共用任务工作台）：概览 `#/social-network`、当前数据 `#/social-network/data`、上传 `#/social-network/data/upload`、质量 `#/social-network/data/quality`、网络结构 `#/social-network/relations`、节点排行 `#/social-network/relations/ranking`、用户关系 `#/social-network/relations/user`、互动 `#/social-network/content`、主题 `#/social-network/content/topic`
+- 十个任务页路由（共用任务工作台）：概览 `#/social-network`、当前数据 `#/social-network/data`、上传 `#/social-network/data/upload`、质量 `#/social-network/data/quality`、网络结构 `#/social-network/relations`、节点排行 `#/social-network/relations/ranking`、用户关系 `#/social-network/relations/user`、团体与社群 `#/social-network/relations/groups`、互动 `#/social-network/content`、主题 `#/social-network/content/topic`
 - B01 数据集入口、质量摘要和当前会话数据上传：`#/social-network/data`、`#/social-network/data/quality`、`#/social-network/data/upload`
 - B02 网络总览、结构指标、密度、孤立节点和 PageRank：`#/social-network/relations`
 - B03 用户搜索、深度、Top-K、外部节点和局部关注网络：`#/social-network/relations/user`
@@ -56,7 +54,7 @@ The platform uses real data rather than mock data. Social-network metrics descri
 
 ### Social Network Analysis
 
-- Nine task-page routes share the task workspace: overview `#/social-network`, current data `#/social-network/data`, upload `#/social-network/data/upload`, quality `#/social-network/data/quality`, network structure `#/social-network/relations`, node rankings `#/social-network/relations/ranking`, user relations `#/social-network/relations/user`, interactions `#/social-network/content`, and topics `#/social-network/content/topic`
+- Ten task-page routes share the task workspace: overview `#/social-network`, current data `#/social-network/data`, upload `#/social-network/data/upload`, quality `#/social-network/data/quality`, network structure `#/social-network/relations`, node rankings `#/social-network/relations/ranking`, user relations `#/social-network/relations/user`, groups `#/social-network/relations/groups`, interactions `#/social-network/content`, and topics `#/social-network/content/topic`
 - B01 dataset entry, quality summary, and temporary-session uploads: `#/social-network/data`, `#/social-network/data/quality`, and `#/social-network/data/upload`
 - B02 network overview, structural metrics, density, isolates, and PageRank: `#/social-network/relations`
 - B03 user search, depth and Top-K controls, external nodes, and local following networks: `#/social-network/relations/user`
@@ -88,26 +86,26 @@ The platform uses real data rather than mock data. Social-network metrics descri
 
 ### 启动 Run
 
-Windows:
+在项目根目录使用 PowerShell 启动，仅允许本机访问 / Start from the project root in PowerShell, binding to localhost:
 
-```bat
-start.bat
-```
-
-或使用 Maven 启动 / Or start with Maven:
-
-```bash
-mvn -s mvn-settings.xml spring-boot:run
+```powershell
+$env:SERVER_ADDRESS = "127.0.0.1"
+$env:SERVER_PORT = "8080"
+mvn spring-boot:run
 ```
 
 打开 <http://localhost:8080>。
 
 Open <http://localhost:8080> after startup.
 
+`start.bat` 依赖未随仓库提供的本机 `mvn-settings.xml`，换电脑时不要直接使用。若 8080 已被占用，可将 `SERVER_PORT` 改为 `18198` 并使用对应地址。项目没有登录功能，不应直接开放到公网或局域网。
+
+`start.bat` depends on a machine-specific `mvn-settings.xml` that is not included in the repository. If port 8080 is occupied, choose another port such as 18198. The app has no login and should not be exposed to a network.
+
 ### 测试 Test
 
 ```powershell
-mvn -s mvn-settings.xml test
+mvn test
 Get-ChildItem scripts\*.test.js | ForEach-Object {
   node $_.FullName
   if ($LASTEXITCODE -ne 0) { throw "Frontend test failed: $($_.Name)" }
@@ -124,6 +122,8 @@ Run the JavaScript contract tests in PowerShell as shown. A recorded test result
 预测模块使用 SMTPD 视频数据，包括视频文本、封面和 30 天热度序列。原始数据与索引文件属于本地数据资产，不随代码仓库提交。
 
 The prediction workspace uses SMTPD video data, including video text, covers, and 30-day popularity sequences. Raw data and indexes are local assets and are not included in the source repository.
+
+现成数据库应位于 `data/smtpd.db`；`data/covers/` 和 `data/img_yt.zip` 是可选封面资源。缺少数据库时无法正常使用真实历史案例分析。
 
 ### 社交网络内置数据 Built-in Social Dataset
 
@@ -162,6 +162,8 @@ These are dataset-summary counts. The relationship count is the number of candid
 内置数据的中文字段适配是项目内已确认的固定范围，不代表系统会自动识别任意字段名。
 
 The built-in adapter files are `all_user_info.csv` (user profiles), `all_following_list.csv` (aggregated following relations), and `all_tweets_raw.csv` (tweets and interactions). Their Chinese column mappings are explicit project adapters; the system does not infer arbitrary field names.
+
+三份文件应放在 `all_csv/merged_dataset/`。数据库和 CSV 均不随 GitHub 仓库提供；上传样例 `test-data/upload-demo/` 仅用于演示文件格式，不是真实研究数据。
 
 ## 当前会话上传格式 Current-Session Upload Formats
 
@@ -222,9 +224,9 @@ JSONL requires one JSON object per line. CSV requires a header and UTF-8 encodin
 
 User and tweet IDs must remain strings; do not convert them to integers or JavaScript `Number` values.
 
-完整字段规则见 [社交网络数据字段契约](docs/social-network-analysis-data-field-contract.md)。
+上传时以页面模板和服务端质量预览为准；内置数据的字段映射不代表任意字段名都能自动识别。
 
-See the [social-network data field contract](docs/social-network-analysis-data-field-contract.md) for the complete field rules.
+Use the page templates and server-side quality preview for uploads; the built-in mappings do not imply automatic detection of arbitrary fields.
 
 ## 指标口径 Metric Semantics
 
@@ -332,7 +334,7 @@ idle / loading / available / empty / limited / failed / disabled / unavailable
 - 外部节点可以参与网络计算，但默认不进入用户资料排行。
 - 当前导出是同步响应承载，不生成永久文件或下载链接。
 - 内置快照缓存复用同一数据集版本；版本变化必须重新计算。
-- Clique/Louvain 使用受限的独立 Worker；禁止按整机可用内存设置分析准入门槛，具体约束见[Worker 资源契约](docs/social-network-worker-resource-contract.md)。
+- Clique/Louvain 使用受限的独立 Worker；不按整机可用内存设置分析准入门槛。
 - 项目仅支持桌面 Microsoft Edge，不扩展移动端、平板端或触摸设备适配。
 
 - `limited` means the graph, sample, or author-linkage coverage is capped.
@@ -341,7 +343,7 @@ idle / loading / available / empty / limited / failed / disabled / unavailable
 - External nodes may participate in network calculations but are excluded from user-profile rankings by default.
 - Exports are synchronous responses; the server does not keep permanent files or download links.
 - Snapshot caches are scoped to a dataset version; a version change requires recalculation.
-- Clique/Louvain run in bounded Worker processes. Whole-machine available memory is not an analysis gate; see the [Worker resource contract](docs/social-network-worker-resource-contract.md).
+- Clique/Louvain run in bounded Worker processes. Whole-machine available memory is not an analysis gate.
 - Desktop Microsoft Edge is the only supported browser target; mobile, tablet, and touch layouts are out of scope.
 
 ## 验收与演示检查 Acceptance and Demo Checks
@@ -349,7 +351,7 @@ idle / loading / available / empty / limited / failed / disabled / unavailable
 以下是目标机器的演示前检查步骤，用于验证当前运行环境，不代表检查已自动完成。
 
 1. 启动应用并打开 `http://localhost:8080/#/social-network`。
-2. 确认数据集显示用户数 626、关注关系数 12,963 和推文数 237,840，并区分候选关系、规范化有效关系及原始/去重推文口径。
+2. 核对当前数据集规模及质量，并区分候选关系、规范化有效关系及原始/去重推文口径；不要将其他数据快照的计数当作验收标准。
 3. 检查网络总览、PageRank、用户搜索、局部网络和用户详情抽屉。
 4. 检查当前会话上传：选择文件角色、查看服务端质量预览、显式激活，再切回内置数据并关闭会话。
 5. 切换点赞、评论、转发，检查互动排行和时间序列。
@@ -364,10 +366,10 @@ idle / loading / available / empty / limited / failed / disabled / unavailable
 
 ### English Checklist
 
-These checks must be executed on the target machine; their presence here is not evidence that the current runtime passed. See the [acceptance and demo guide](docs/验收与演示说明.md) for current run instructions.
+These checks must be executed on the target machine; their presence here is not evidence that the current runtime passed. See the [local deployment guide](docs/给AI的本地部署提示词.md) for startup instructions.
 
 1. Start the application and open `http://localhost:8080/#/social-network`.
-2. Confirm the dataset summary shows 626 users, 12,963 relation records, and 237,840 raw tweet records; distinguish candidate relations from valid normalized relations and raw tweets from deduplicated samples.
+2. Check the current dataset summary and quality; distinguish candidate relations from valid normalized relations and raw tweets from deduplicated samples.
 3. Check the network overview, PageRank, user search, local network, and user-details drawer.
 4. Test a current-session upload: assign file roles, inspect the server-generated quality preview, explicitly activate the dataset, then switch back to the built-in dataset and close the session.
 5. Switch between likes, replies, and reposts; check rankings and the time series.
@@ -380,9 +382,9 @@ These checks must be executed on the target machine; their presence here is not 
 12. Upload the three demo CSV files and check preview, activation, analysis, bridge evidence, and exports; confirm the old session expires after closure or restart.
 13. Open `#/predict` and confirm the prediction workspace has not regressed.
 
-社交网络分析当前功能与实现边界见[当前实现说明](docs/social-network-analysis-current-implementation.md)；本机运行及演示步骤见[项目验收与演示说明](docs/验收与演示说明.md)。
+本机运行及演示步骤见[本地部署说明](docs/给AI的本地部署提示词.md)。
 
-See the [current social-network implementation](docs/social-network-analysis-current-implementation.md) for supported behavior and boundaries. See the [acceptance and demo guide](docs/验收与演示说明.md) for local setup and verification steps.
+See the [local deployment guide](docs/给AI的本地部署提示词.md) for local setup and verification steps.
 
 ## 项目结构 Project Structure
 
@@ -391,11 +393,11 @@ src/main/java/com/prediction/           # Spring Boot 后端
 src/main/resources/static/              # HTML/CSS/JavaScript 前端
 src/main/java/com/prediction/socialnetwork/ # 社交网络领域、分析和导出
 scripts/                                # 预测数据处理脚本
-docs/                                   # 当前实现契约、演示和使用文档
+docs/给AI的本地部署提示词.md             # Windows 本地部署说明
 data/                                   # 本地预测数据资产，不提交到 Git
 ```
 
-`src/main/java/com/prediction/` contains the Spring Boot backend; `src/main/resources/static/` contains the HTML, CSS, and JavaScript frontend; `scripts/` contains prediction-data utilities; `docs/` contains current contracts and operating guides. Local prediction assets under `data/` are not committed.
+`src/main/java/com/prediction/` contains the Spring Boot backend; `src/main/resources/static/` contains the frontend; `scripts/` contains data utilities. The repository includes the Windows deployment guide but not local research data.
 
 ## 数据来源与声明 Data Notice
 

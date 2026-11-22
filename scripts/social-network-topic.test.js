@@ -489,7 +489,7 @@ assert.match(
     /activeModuleExportSnapshot\.query\.term[\s\S]*?不使用输入草稿/
 );
 
-assert.match(index, /style\.css\?v=20261111-ranking-bridge-spacing-1/);
+assert.match(index, /style\.css\?v=20261119-predict-glow-1/);
 assert.match(index, /social-network\.js\?v=20261108-global-graph-entry-1/);
 assert.doesNotMatch(ensureView, /social-network-content-task-nav/);
 assert.match(ensureView,

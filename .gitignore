@@ -1,5 +1,7 @@
 # 大型数据资产（仅根目录，不入版本库）
 /data/
+/all_csv/
+/csv/
 
 # 构建输出
 /target/
@@ -22,8 +24,16 @@
 # 本机 Maven settings（机器相关，不入版本库）
 mvn-settings.xml
 
-# 项目文档仅本地保留（README 与截图上传）
-/docs/PLAN.md
-/docs/成果清单.md
-/docs/DEMO.md
-/codex-handoff.md
+# 文档仅保留 README、部署说明和 GitHub Issue 模板
+*.md
+*.doc
+*.docx
+*.pdf
+!README.md
+!**/README.md
+!.github/ISSUE_TEMPLATE/*.md
+/docs/*
+!/docs/给AI的本地部署提示词.md
+
+# Office 临时文件
+~$*
