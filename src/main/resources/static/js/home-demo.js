@@ -3,6 +3,7 @@
 
     var title = document.getElementById("home-demo-title");
     var overline = document.querySelector(".home-demo-overline");
+    var toolLabel = document.getElementById("home-demo-tool-label");
     var input = document.getElementById("home-demo-input");
     var state = document.getElementById("home-demo-state");
     var submit = document.getElementById("home-demo-submit");
@@ -16,12 +17,12 @@
     var day30 = document.getElementById("home-demo-day30");
     var samples = document.getElementById("home-demo-samples");
 
-    if (!title || !overline || !input || !state || !submit || !pauseButton ||
+    if (!title || !overline || !toolLabel || !input || !state || !submit || !pauseButton ||
         !demoWindow || !chart || !kpis || !predictView || !socialView) {
         return;
     }
 
-    var topic = "城市夜跑装备分享";
+    var topic = "A mountain landscape on a sunny day";
     var reducedMotion = window.matchMedia &&
         window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     var animationFrame = 0;
@@ -78,7 +79,8 @@
 
     function showPredictionView() {
         title.textContent = "流行度预测";
-        overline.textContent = "LIVE WORKSPACE PREVIEW";
+        overline.textContent = "WORKSPACE PREVIEW · 演示";
+        toolLabel.textContent = "内容文字";
         predictView.classList.remove("hidden");
         socialView.classList.add("hidden");
         demoWindow.classList.remove("is-social");
@@ -86,7 +88,8 @@
 
     function showSocialView() {
         title.textContent = "社交网络分析";
-        overline.textContent = "LIVE NETWORK PREVIEW";
+        overline.textContent = "NETWORK PREVIEW · 演示";
+        toolLabel.textContent = "研究对象";
         predictView.classList.add("hidden");
         socialView.classList.remove("hidden");
         demoWindow.classList.add("is-social");
@@ -94,20 +97,18 @@
         state.textContent = "节点已选中";
         state.classList.remove("is-running");
         state.classList.add("is-complete");
-        submit.textContent = "查看详情";
     }
 
     function showComplete() {
         setPhase("complete");
-        state.textContent = "分析完成";
+        state.textContent = "演示完成";
         state.classList.remove("is-running");
         state.classList.add("is-complete");
-        submit.textContent = "重新推演";
         kpis.classList.remove("is-updating");
         setValues({
-            peak: "12",
-            day30: "8.42",
-            samples: "36"
+            peak: "30 天",
+            day30: "模型值",
+            samples: "历史案例"
         });
     }
 
@@ -116,10 +117,9 @@
         showPredictionView();
         setPhase("typing");
         input.textContent = "";
-        state.textContent = "准备分析";
+        state.textContent = "演示：准备输入";
         state.classList.remove("is-complete");
         state.classList.add("is-running");
-        submit.textContent = "分析中";
         chart.classList.add("is-drawing");
         kpis.classList.add("is-updating");
         setValues({
@@ -139,13 +139,13 @@
             var typingProgress = Math.min(elapsed / 1500, 1);
             var characters = Math.floor(topic.length * typingProgress);
             input.textContent = topic.slice(0, characters);
-            if (elapsed >= 1050 && state.textContent !== "检索历史案例") {
+            if (elapsed >= 1050 && state.textContent !== "演示：检索案例") {
                 setPhase("searching");
-                state.textContent = "检索历史案例";
+                state.textContent = "演示：检索案例";
             }
-            if (elapsed >= 2150 && state.textContent !== "生成参考趋势") {
+            if (elapsed >= 2150 && state.textContent !== "演示：生成走势") {
                 setPhase("generating");
-                state.textContent = "生成参考趋势";
+                state.textContent = "演示：生成走势";
                 chart.classList.remove("is-drawing");
             }
             demoWindow.style.setProperty("--demo-progress", progress.toFixed(3));
@@ -159,7 +159,6 @@
         state.textContent = "加载关系网络";
         state.classList.remove("is-complete");
         state.classList.add("is-running");
-        submit.textContent = "加载中";
         runTimeline(2200, function (progress) {
             demoWindow.style.setProperty("--demo-progress", progress.toFixed(3));
             if (progress >= 0.7 && state.textContent !== "节点已选中") {
@@ -167,12 +166,14 @@
                 state.textContent = "节点已选中";
                 state.classList.remove("is-running");
                 state.classList.add("is-complete");
-                submit.textContent = "查看详情";
             }
         }, function () {});
     }
 
-    submit.addEventListener("click", runPrediction);
+    submit.addEventListener("click", function () {
+        setPaused(false);
+        runPrediction();
+    });
     function setPaused(nextPaused) {
         paused = nextPaused;
         demoWindow.classList.toggle("is-paused", paused);

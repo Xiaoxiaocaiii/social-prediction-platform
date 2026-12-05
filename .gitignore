@@ -2,6 +2,11 @@
 /data/
 /all_csv/
 /csv/
+/social-prediction/datasets/
+/social-prediction/src/prediction_lstm_v78.py
+/social-prediction/src/graph_attention_v78.py
+__pycache__/
+/.trae-html-share-packages/
 
 # 构建输出
 /target/
@@ -34,6 +39,9 @@ mvn-settings.xml
 !.github/ISSUE_TEMPLATE/*.md
 /docs/*
 !/docs/给AI的本地部署提示词.md
+!/docs/启动与运行说明.md
+!/docs/部署交付清单.md
+!/docs/验收与演示说明.md
 
 # Office 临时文件
 ~$*

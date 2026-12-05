@@ -7,8 +7,8 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 public record AppProperties(
         Path dbPath,
         Path coversDir,
-        Path uploadsDir,
         Path coversZip,
         String predictionMode,
-        String remotePredictionUrl) {
+        String remotePredictionUrl,
+        long remotePredictionTimeoutSeconds) {
 }

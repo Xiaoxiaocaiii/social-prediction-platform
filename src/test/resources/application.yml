@@ -9,8 +9,8 @@ spring:
 app:
   db-path: ${user.dir}/data/smtpd.db
   covers-dir: ${user.dir}/data/covers
-  uploads-dir: ${user.dir}/data/uploads
   covers-zip: ${user.dir}/data/img_yt.zip
   prediction-mode: baseline
   remote-prediction-url: http://127.0.0.1:5001/predict
+  remote-prediction-timeout-seconds: 300
   analysis-results-enabled: false

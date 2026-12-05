@@ -2,18 +2,18 @@
 
 本项目以社交媒体内容流行度预测为主要目标，并提供社交网络分析作为补充。平台包含两个相互独立的工作台：
 
-1. **流行度预测**：基于 SMTPD 历史视频数据，检索案例并展示 30 天参考趋势。当前使用历史曲线平均基线，项目预测算法尚未与网站融合。
+1. **流行度预测**：网页调用本机的 v78 模型服务，用 ICIP 图文案例检索配合 v78 模型输出未来 30 天的趋势值；旧 SMTPD 历史曲线基线保留为备用模式。模型准确度尚未在本平台验证。
 2. **社交网络分析**：基于真实用户、关注关系和推文样本，提供网络结构、互动统计、文本主题和结果导出。
 
 分析功能使用所配置的数据；首页功能动画仅用于演示。社交网络分析不生成综合影响力分，不推断社会影响力、传播路径或因果关系。
 
-Windows 本地运行和交付步骤见[本地部署说明](docs/给AI的本地部署提示词.md)。仓库不包含真实研究数据，需另行取得并确认使用权限。
+Windows 本地运行步骤见[启动与运行说明](docs/启动与运行说明.md)；交付资产及验收范围见[部署交付清单](docs/部署交付清单.md)；交给 AI 的一次性任务见[本地部署提示词](docs/给AI的本地部署提示词.md)。仓库不包含真实研究数据、模型权重、两份 v78 模型源码与 Python 虚拟环境，需另行取得并确认使用权限。本项目目前仅按本机演示配置，未经公开部署与安全验证。
 
 ## English Overview
 
 This project provides two isolated workspaces:
 
-1. **Popularity Prediction**: retrieves historical SMTPD video cases and presents a 30-day reference trend averaged from historical curves. The project's prediction algorithm is not yet integrated.
+1. **Popularity Prediction**: the web app calls a local v78 model service, which retrieves ICIP image-text cases and outputs a 30-day trend; the older SMTPD baseline is kept as a fallback mode. Model accuracy has not been validated on this platform.
 2. **Social Network Analysis**: analyzes real users, following relations, tweets, interactions, text topics, and exports.
 
 Analysis uses the configured data; the home-page animations are demonstrations. Social-network metrics describe observed data and graph structure only; they do not infer influence, diffusion paths, or causality.
@@ -24,16 +24,25 @@ Analysis uses the configured data; the home-page animations are demonstrations. 
 
 - 首页与功能动画预览：`#/`
 - 输入研究文本并查看趋势与历史案例：`#/predict`
-- 基于 BM25/FTS5 检索历史案例，并对其历史曲线逐日平均形成 30 天参考趋势；无匹配案例时使用全站平均参考曲线
-- 图片仅供记录和预览，不参与文本检索或热度计算；该参考趋势不是已验证的模型预测结果
+- 网页把请求发给本机 v78 模型服务：先用 ICIP 图文余弦相似度（文本 0.6 / 图片 0.4）结合元数据匹配与时间衰减检索历史案例，再由 v78 模型输出第 1～30 天的模型值
+- 页面展示预测曲线和最接近的历史案例；案例卡片上的综合检索得分是排序分，不是相似百分比
+- 输出尺度为 `log2(Day_i / i + 1)`；`Day_i` 的业务指标与单位尚未确认，不应称为播放量、浏览量或实际热度峰值
+- 图片、标签和账号资料可留空；缺图按预处理分支处理，缺失账号数值按未知处理，不冒充真实的 `0`
+- 参考案例包含 ICIP 原图、文字和历史曲线，可放大图片或选择案例在主图中对照；案例图片从本地 `data/train_imgs/` 读取，缺图不影响预测
+- 结果在当前浏览器标签页刷新后恢复，报告可预览并通过浏览器保存为 PDF；报告包含前三条案例和当前对照案例（若不在前三条）
+- 需先启动本机模型服务，服务不可用时预测会失败，详见[启动与运行说明](docs/启动与运行说明.md)
 - 排行、洞察和视频对比部分具有后端接口，但当前没有对应的预测工作台页面
 
 ### Popularity Prediction
 
 - Home and animated feature preview: `#/`
-- Research text input, reference trend, and historical cases: `#/predict`
-- BM25/FTS5 case retrieval and a 30-day historical average; the overall average is used when no case matches
-- Optional images are for recording and preview only; the trend is not a validated model prediction
+- Research text input, trend, and historical cases: `#/predict`
+- The request goes to a local v78 model service: ICIP image-text cosine similarity (text 0.6 / image 0.4) with metadata matching and time decay retrieves historical cases, then the v78 model outputs 30 model values
+- The page shows the predicted curve and the closest historical cases; the combined retrieval score on each case is a ranking score, not a similarity percentage
+- Outputs use the `log2(Day_i / i + 1)` scale; the business meaning and unit of `Day_i` are unconfirmed
+- Images, tags, and account details are optional; a missing image follows the predefined branch, and missing account numbers are treated as unknown rather than a real `0`
+- Reference cases include local ICIP images, text, and historical curves. Results survive refresh in the current browser tab; the report can be printed to PDF and includes the first three cases plus the selected comparison if needed
+- The local model service must be running; prediction fails when it is unavailable. See the runbook
 - Some ranking, insight, and comparison APIs exist, but no corresponding prediction pages are currently available
 
 ### 社交网络分析 Social Network
@@ -74,6 +83,8 @@ Analysis uses the configured data; the home-page animations are demonstrations. 
 
 - JDK 17
 - Maven 3.9+
+- Python 3.13 与兼容的模型服务依赖（仅流行度预测需要）
+- Node.js（运行前端测试时需要）
 - Microsoft Edge 桌面端
 - 推荐分辨率：`1920×1080`、`2560×1440`、`3840×2160`
 
@@ -81,12 +92,22 @@ Analysis uses the configured data; the home-page animations are demonstrations. 
 
 - JDK 17
 - Maven 3.9 or later
+- Python 3.13 and compatible model-service dependencies for prediction
+- Node.js for frontend tests
 - Desktop Microsoft Edge
 - Recommended viewports: `1920×1080`, `2560×1440`, and `3840×2160`
 
 ### 启动 Run
 
-在项目根目录使用 PowerShell 启动，仅允许本机访问 / Start from the project root in PowerShell, binding to localhost:
+先核对[部署交付清单](docs/部署交付清单.md)并在目标机器重建 Python 环境。不要复制开发机的 `.venv`，它依赖本机 Miniconda 路径和系统包。启动流行度预测时，先在项目根目录运行：
+
+Prepare the separately delivered assets and recreate a compatible Python environment on the target machine; the development `.venv` is not portable. Start the model service first:
+
+```powershell
+.\data\algorithm-v78\.venv\Scripts\python.exe .\scripts\v78_service.py
+```
+
+确认 `http://127.0.0.1:5001/health` 就绪后，在另一个 PowerShell 窗口启动网站，并显式绑定本机地址：
 
 ```powershell
 $env:SERVER_ADDRESS = "127.0.0.1"
@@ -97,6 +118,8 @@ mvn spring-boot:run
 打开 <http://localhost:8080>。
 
 Open <http://localhost:8080> after startup.
+
+完整环境准备、启动顺序、健康检查与故障提示见[启动与运行说明](docs/启动与运行说明.md)。健康检查不代替真实预测验收。See the runbook for setup, startup order, health checks, and troubleshooting.
 
 `start.bat` 依赖未随仓库提供的本机 `mvn-settings.xml`，换电脑时不要直接使用。若 8080 已被占用，可将 `SERVER_PORT` 改为 `18198` 并使用对应地址。项目没有登录功能，不应直接开放到公网或局域网。
 
@@ -119,11 +142,13 @@ Run the JavaScript contract tests in PowerShell as shown. A recorded test result
 
 ### 预测数据 Prediction Data
 
-预测模块使用 SMTPD 视频数据，包括视频文本、封面和 30 天热度序列。原始数据与索引文件属于本地数据资产，不随代码仓库提交。
+预测模块默认走本机 v78 模型服务，使用 ICIP 图文数据集及配套的检索库与模型权重；备用基线使用 SMTPD 视频数据（文本、封面和 30 天热度序列）。原始数据、索引与模型权重都属于本地数据资产，不随代码仓库提交。
 
-The prediction workspace uses SMTPD video data, including video text, covers, and 30-day popularity sequences. Raw data and indexes are local assets and are not included in the source repository.
+The prediction module defaults to the local v78 model service, using the ICIP image-text dataset with its retrieval library and model weights; the fallback baseline uses SMTPD video data (text, covers, and 30-day popularity sequences). Raw data, indexes, and model weights are local assets and are not included in the source repository.
 
-现成数据库应位于 `data/smtpd.db`；`data/covers/` 和 `data/img_yt.zip` 是可选封面资源。缺少数据库时无法正常使用真实历史案例分析。
+当前服务读取处理后的 `data/algorithm-v78/dataset.pkl`，并用原始 `img_info_TRAIN.csv` 重建和校验标签；案例原图单独位于 `data/train_imgs/`。模型源码、权重、检索脚本和 BLIP、ViT、AnglE 离线快照也需经授权单独提供。`test.pkl`、`train.pkl`、`valid.pkl` 不是当前在线预测的直接输入。完整文件清单及指纹见[部署交付清单](docs/部署交付清单.md)。
+
+旧 SMTPD 数据库应位于 `data/smtpd.db`；`data/covers/` 和 `data/img_yt.zip` 是旧版封面资源，不是 ICIP 案例原图，不能直接替换或擅自删除。缺少相应数据时应检查并如实报告受影响功能。
 
 ### 社交网络内置数据 Built-in Social Dataset
 
@@ -362,7 +387,7 @@ idle / loading / available / empty / limited / failed / disabled / unavailable
 10. 打开全局关系图，检查社群筛选、画布截断说明、账号详情及图内定位。
 11. 运行 Clique/Louvain，检查成员与关系证据；在节点排行核对跨社群候选及导出内容。
 12. 上传三份演示 CSV，检查质量预览、激活、Louvain/Clique、跨社群候选、证据和导出；关闭或重启后确认旧会话失效。
-13. 切换 `#/predict`，确认预测页面无回归。
+13. 先确认本机 v78 模型服务已启动（见[启动与运行说明](docs/启动与运行说明.md)），再打开 `#/predict` 提交一次有图预测，检查模型结果、案例图片、文字与对照、刷新恢复，以及报告预览和 PDF 导出。
 
 ### English Checklist
 
@@ -380,7 +405,7 @@ These checks must be executed on the target machine; their presence here is not 
 10. Open the global graph and check community filters, truncation notices, account details, and graph navigation.
 11. Run Clique/Louvain, inspect member and relationship evidence, and verify bridge candidates and exports from node rankings.
 12. Upload the three demo CSV files and check preview, activation, analysis, bridge evidence, and exports; confirm the old session expires after closure or restart.
-13. Open `#/predict` and confirm the prediction workspace has not regressed.
+13. Confirm the local v78 model service is running (see the runbook), then open `#/predict`, submit a prediction, and confirm a result is returned.
 
 本机运行及演示步骤见[本地部署说明](docs/给AI的本地部署提示词.md)。
 
@@ -392,8 +417,10 @@ See the [local deployment guide](docs/给AI的本地部署提示词.md) for loca
 src/main/java/com/prediction/           # Spring Boot 后端
 src/main/resources/static/              # HTML/CSS/JavaScript 前端
 src/main/java/com/prediction/socialnetwork/ # 社交网络领域、分析和导出
-scripts/                                # 预测数据处理脚本
-docs/给AI的本地部署提示词.md             # Windows 本地部署说明
+scripts/                                # 预测数据处理脚本与 v78 服务（scripts/README.md）
+docs/启动与运行说明.md                  # 本机启动/健康检查/停止与故障提示
+docs/部署交付清单.md                    # 模型/数据资产、指纹和目标机验收
+docs/给AI的本地部署提示词.md             # Windows 一次性部署任务书
 data/                                   # 本地预测数据资产，不提交到 Git
 ```
 
@@ -401,10 +428,10 @@ data/                                   # 本地预测数据资产，不提交�
 
 ## 数据来源与声明 Data Notice
 
-预测数据来源为 SMTPD：<https://github.com/zhuwei321/SMTPD>。
+流行度预测默认使用 ICIP 图文数据集（数据与模型权重不随仓库提供，来源与授权需另行确认）；备用基线使用 SMTPD：<https://github.com/zhuwei321/SMTPD>。
 
 社交网络数据集由项目开发者整理并提供；当前仓库未附带完整的采集来源与授权证明材料，因此不能据此声称来源或授权已核验。使用者应自行确认数据集的使用权限与隐私合规要求。
 
-The prediction dataset is sourced from SMTPD: <https://github.com/zhuwei321/SMTPD>.
+The default popularity-prediction path uses the ICIP image-text dataset (its data and model weights are not included; confirm their provenance and authorization separately); the fallback baseline uses SMTPD: <https://github.com/zhuwei321/SMTPD>.
 
 The social-network dataset is curated and provided by the project developer. This repository does not include complete collection-provenance or authorization evidence, so it does not claim those details have been verified. Users are responsible for confirming applicable permissions and privacy requirements.

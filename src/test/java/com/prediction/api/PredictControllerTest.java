@@ -24,6 +24,7 @@ class PredictControllerTest {
     void predictReturnsBaselineCurveWithReferences() throws Exception {
         mockMvc.perform(multipart("/api/predict")
                         .param("text", "三毛水果艺术")
+                        .param("datePosted", "1507148136")
                         .param("topK", "5"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.code").value(0))
@@ -40,9 +41,34 @@ class PredictControllerTest {
         mockMvc.perform(multipart("/api/predict")
                         .file(file)
                         .param("text", "美食教程")
+                        .param("datePosted", "1507148136")
                         .param("topK", "3"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.data.prediction.length()").value(30));
+    }
+
+    @Test
+    void predictAcceptsOptionalAccountFields() throws Exception {
+        mockMvc.perform(multipart("/api/predict")
+                        .param("text", "美食教程")
+                        .param("datePosted", "1507148136")
+                        .param("tags", "food", "travel")
+                        .param("userId", "demo")
+                        .param("contacts", "12")
+                        .param("photoCount", "340")
+                        .param("meanViews", "75.5"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.prediction.length()").value(30));
+    }
+
+    @Test
+    void predictRejectsNegativeAccountFields() throws Exception {
+        mockMvc.perform(multipart("/api/predict")
+                        .param("text", "美食教程")
+                        .param("datePosted", "1507148136")
+                        .param("contacts", "-1"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.code").value(400));
     }
 
     @Test
@@ -61,7 +87,9 @@ class PredictControllerTest {
 
     @Test
     void predictAlwaysReturnsThirtyDayCurve() throws Exception {
-        mockMvc.perform(multipart("/api/predict").param("text", "zzzzzzzzzzzzzzzzzz"))
+        mockMvc.perform(multipart("/api/predict")
+                        .param("text", "zzzzzzzzzzzzzzzzzz")
+                        .param("datePosted", "1507148136"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.data.prediction.length()").value(30));
     }

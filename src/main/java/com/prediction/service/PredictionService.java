@@ -2,5 +2,5 @@ package com.prediction.service;
 
 public interface PredictionService {
 
-    PredictionResult predict(String text, String imagePath, int topK);
+    PredictionResult predict(PredictionRequest request);
 }

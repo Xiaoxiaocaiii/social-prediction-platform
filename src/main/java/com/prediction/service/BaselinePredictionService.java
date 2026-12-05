@@ -19,8 +19,8 @@ public class BaselinePredictionService implements PredictionService {
     }
 
     @Override
-    public PredictionResult predict(String text, String imagePath, int topK) {
-        List<ReferenceHit> hits = videoRepository.searchRelevant(text, topK);
+    public PredictionResult predict(PredictionRequest request) {
+        List<ReferenceHit> hits = videoRepository.searchRelevant(request.text(), request.topK());
         Map<String, Video> videosById = videoRepository.findByIds(
                 hits.stream().map(ReferenceHit::videoId).toList());
         List<ReferenceHit> references = new ArrayList<>();
