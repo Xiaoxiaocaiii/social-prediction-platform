@@ -36,6 +36,7 @@ const snapshot = {
 const report = build(snapshot, { caseIndex: 4, note: "<not a tag>", createdAt: new Date(1767312000000) });
 assert.match(report, /流行度预测报告/);
 assert.match(report, /打印 \/ 保存为 PDF/);
+assert.doesNotMatch(report, /<meta\s+[^>]*name\s*=\s*["']?viewport/i);
 assert.match(report, /My &lt;script&gt;alert\(1\)&lt;\/script&gt; &amp; text/);
 assert.doesNotMatch(report, /<script>/);
 assert.match(report, /src="blob:example"/);

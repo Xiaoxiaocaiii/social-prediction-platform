@@ -160,7 +160,7 @@
             ? "曲线由 ICIP 图文检索配合 v78 模型得到；检索库来自 2017～2019 年的英文图文数据。文字和标签主要按英文处理，中文效果还没验证。"
             : "当前为备用预测模式，结果不要与 v78 直接比较。";
         return '<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">' +
-            '<meta name="viewport" content="width=device-width,initial-scale=1"><title>流行度预测报告</title>' +
+            '<title>流行度预测报告</title>' +
             '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; img-src \'self\' blob: data:; style-src \'unsafe-inline\'; script-src \'nonce-predict-report\'">' +
             '<style>' +
             ' *{box-sizing:border-box}body{margin:0;background:#f1efea;color:#25282c;font:14px/1.65 "Microsoft YaHei",sans-serif}' +
